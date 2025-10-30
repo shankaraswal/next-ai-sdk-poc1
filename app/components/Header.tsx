@@ -1,9 +1,13 @@
 'use client';
+import React, { useContext } from 'react'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { CartContext } from '@/app/contexts/CartContext';
 
 export default function Header() {
+    const { item } = useContext(CartContext)
+
     const pathname = usePathname()
 
     const navItems = [
@@ -12,6 +16,7 @@ export default function Header() {
         { name: 'Ex2 (Route Handler)', href: '/ui/ex2' },
         { name: 'Ex3 (SSR)', href: '/ui/ex3' },
         { name: 'Ex4 (SSG)', href: '/ui/ex4' },
+        { name: 'AI Chat', href: '/ai' },
     ]
 
     return (
@@ -38,6 +43,7 @@ export default function Header() {
                             </Link>
                         ))}
                     </nav>
+                    <span className='bg-red-400 font-bold rounded-full w-6 h-6 text-center text-white'>{item}</span>
                 </div>
             </div>
         </header>

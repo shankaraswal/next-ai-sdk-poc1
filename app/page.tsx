@@ -5,6 +5,13 @@ export default function Home() {
   return (
     <>
       <Header />
+      <div className="fixed right-6 top-1/2 z-50 transform -translate-y-1/2">
+        <a href="/ai">
+          <button className="bg-teal-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-teal-700 transition-colors font-semibold text-base">
+            💬 Chatbot
+          </button>
+        </a>
+      </div>
       <div className="min-h-screen bg-gray-50 py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
