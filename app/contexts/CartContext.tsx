@@ -12,7 +12,7 @@ export const CartContext = createContext<CartContextType>({
     setItem: () => { }
 });
 
-export const ThemeProvider = ({ children }: any) => {
+export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     const [item, setItem] = useState(0);
 
     console.log(item);

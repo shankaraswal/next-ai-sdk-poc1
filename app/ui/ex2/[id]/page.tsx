@@ -6,6 +6,9 @@ import { useParams } from 'next/navigation'
 import Header from '../../../components/Header'
 import { CartContext } from '@/app/contexts/CartContext';
 
+// Force dynamic rendering to prevent build-time API calls
+export const dynamic = 'force-dynamic';
+
 // Type definitions
 interface Review {
     rating: number

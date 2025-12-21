@@ -5,6 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Header from '../../components/Header'
 
+// Force dynamic rendering to prevent build-time API calls
+export const dynamic = 'force-dynamic';
+
 // Type definitions
 interface Review {
     rating: number

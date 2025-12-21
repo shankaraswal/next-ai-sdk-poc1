@@ -6,55 +6,19 @@ import Header from '../components/Header';
 import { ThemeProvider } from '../contexts/CartContext';
 
 export default function ChatPage() {
-    // Wrap hook result so we can adapt to different SDK shapes at runtime.
-    // Some SDK versions expose different handler names (e.g. setInput, onInputChange, submit).
-    // We'll prefer the SDK methods when present and fall back to local state when not.
-    const chat = useChat({ api: '/api/ai' } as any) as any;
-    const [localInput, setLocalInput] = useState('');
+    const [input, setInput] = useState('');
+    const { messages, sendMessage, status, error } = useChat();
 
-    const messages = chat?.messages ?? [];
-    const input = chat?.input ?? localInput;
-    const isLoading = chat?.isLoading ?? chat?.loading ?? false;
-    const error = chat?.error ?? null;
+    const isLoading = status === 'streaming' || status === 'submitted';
 
-    // resilient input updater: try SDK handlers, otherwise update local state
-    const onInputChange = (e: React.ChangeEvent<HTMLInputElement> | string) => {
-        const val = typeof e === 'string' ? e : e.target.value;
-        if (val === undefined || val === null) return;
-
-        if (typeof chat?.handleInputChange === 'function') {
-            try { return chat.handleInputChange(val); } catch { /* continue to fallbacks */ }
-        }
-        if (typeof chat?.setInput === 'function') {
-            try { return chat.setInput(val); } catch { /* continue */ }
-        }
-        if (typeof chat?.onInputChange === 'function') {
-            try { return chat.onInputChange(val); } catch { /* continue */ }
-        }
-
-        // final fallback: local state
-        setLocalInput(val);
-    };
-
-    // resilient submit: prefer SDK submit/handleSubmit, otherwise preventDefault and no-op
-    const onSubmit = async (e?: React.FormEvent<HTMLFormElement>) => {
-        if (e && typeof e.preventDefault === 'function') e.preventDefault();
-
-        if (typeof chat?.handleSubmit === 'function') {
-            return chat.handleSubmit(e);
-        }
-        if (typeof chat?.submit === 'function') {
-            // some SDKs accept the message string directly
-            return chat.submit(input ?? localInput);
-        }
-
-        // No SDK submit available — as a minimal fallback we POST to the API route.
-        try {
-            const body = { message: input ?? localInput };
-            await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            setLocalInput('');
-        } catch (err) {
-            console.error('Fallback submit failed', err);
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (input.trim()) {
+            sendMessage({
+                role: 'user',
+                parts: [{ type: 'text', text: input }]
+            });
+            setInput('');
         }
     };
 
@@ -81,14 +45,18 @@ export default function ChatPage() {
                                     </div>
                                 )}
 
-                                {messages && messages.map((message: any) => (
+                                {messages && messages.map((message) => (
                                     <div
                                         key={message.id}
                                         className={"flex " + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
                                         <div className={"max-w-xs md:max-w-md px-4 py-2 rounded-lg " + (message.role === 'user'
                                             ? 'bg-teal-600 text-white'
                                             : 'bg-white text-teal-900 border border-teal-200')}>
-                                            <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                                            <p className="text-sm whitespace-pre-wrap">
+                                                {message.parts.map((part) =>
+                                                    part.type === 'text' ? part.text : ''
+                                                ).join('')}
+                                            </p>
                                         </div>
                                     </div>
                                 ))}
@@ -108,11 +76,11 @@ export default function ChatPage() {
 
                         {/* Input area (sticky bottom) */}
                         <div className="bg-white border-t border-teal-100 p-4">
-                            <form onSubmit={onSubmit} className="flex gap-3">
+                            <form onSubmit={handleSubmit} className="flex gap-3">
                                 <input
                                     type="text"
                                     value={input}
-                                    onChange={onInputChange}
+                                    onChange={(e) => setInput(e.target.value)}
                                     placeholder="Type your message here..."
                                     disabled={isLoading}
                                     className="flex-1 px-4 py-3 border border-teal-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white text-teal-900 placeholder-teal-400 disabled:opacity-50"

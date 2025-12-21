@@ -14,7 +14,7 @@
     "@ai-sdk/react": "^2.0.39",
     "@nanostores/react": "github:ai/react",
     "ai": "^5.0.39",
-    "next": "15.5.2",
+    "next": "15.5.7",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "zod": "^4.1.5"

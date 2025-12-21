@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Here’s a detailed README for your `next-ai-sdk-poc1` repo with a summary of its features, tech stack, and setup/run instructions:
 
-## Getting Started
+***
 
-First, run the development server:
+# next-ai-sdk-poc1
 
-```bash
+A Next.js 15 project demonstrating four modern data fetching, API route, and static generation patterns using React 19 and TypeScript.  
+
+## 🚀 Functionality & Features
+
+- **Direct Client-Side API Fetching (Ex1)**  
+  - Calls external APIs directly from the browser for real-time data.
+  - Simple prototype, shows loading states, client-driven interactions.
+
+- **Next.js API Route Handler (Ex2)**  
+  - Uses `/api/ex2` route for server-side data fetching with caching, error handling.
+  - Server handles transformation and exposes RESTful endpoint for the UI.
+  - Example fetches products using the dummyjson.com API.
+
+- **Server Component with ISR (Ex3)**  
+  - Fetches data server-side leveraging Incremental Static Regeneration.
+  - Optimized for SEO and performance, auto-revalidates data periodically.
+  - Example loads product categories from the API.
+
+- **Static Site Generation (SSG) with Params (Ex4)**  
+  - Uses `generateStaticParams` for prebuilt category pages.
+  - Maximizes performance with build-time generation.
+  - Best for known routes and static content.
+
+- **Image Optimization & Remote Patterns**
+  - Support for remote images from specified hosts (dummyjson CDN).
+  - Allows SVG loading and strict content security for images.
+
+- **Component-based structure**
+  - All pages and shared UI split into clean Next.js app directory structure.
+
+## 🛠 Tech Stack (comma-separated)
+
+Next.js, React, TypeScript, TailwindCSS, ESLint, PostCSS, Webpack/Turbopack, Vercel, Node.js, dummyjson.com API
+
+## 📦 Install & Run
+
+```sh
+# Clone the repo
+git clone https://github.com/shankaraswal/next-ai-sdk-poc1.git
+cd next-ai-sdk-poc1
+
+# Install dependencies (choose one)
+npm install
+yarn install
+pnpm install
+
+# Run dev server
 npm run dev
 # or
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
+
+# Open in your browser
+http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🌐 Live Demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Check: [next-ai-sdk-poc1.vercel.app](https://next-ai-sdk-poc1.vercel.app)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📖 How It Works
 
-## Learn More
+- Pages in `/app/ui/ex1` to `/app/ui/ex4` each show one data fetching style.
+- Core routes `/api/ex2` and `/api/ex3` demonstrate Next.js API handlers.
+- Static generation, ISR, and client/server rendering best practices included.
+- Highly readable TypeScript with explicit types for all API models.
 
-To learn more about Next.js, take a look at the following resources:
+## ⚙️ Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Image remote patterns** configured in `next.config.ts`.
+- **Linting and formatting** handled via ESLint and Tailwind/PostCSS configs.
+- **Development tools**: Turbopack (via Next.js scripts) for fast reloads.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+***
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Tech Stack (comma-separated):**
+Next.js, React, TypeScript, TailwindCSS, ESLint, PostCSS, Turbopack, Vercel, Node.js, dummyjson.com API
