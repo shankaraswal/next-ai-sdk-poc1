@@ -3,6 +3,9 @@ import Link from 'next/link'
 import Header from '../../components/Header'
 import Image from 'next/image'
 
+// Force dynamic rendering to prevent build-time API calls
+export const dynamic = 'force-dynamic'
+
 // Type definitions for categories
 interface Category {
     slug: string

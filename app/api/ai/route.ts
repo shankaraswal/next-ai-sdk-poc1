@@ -1,13 +1,16 @@
-import { streamText } from "ai";
+import { streamText, convertToCoreMessages } from "ai";
 import { openai } from "@ai-sdk/openai";
 
 export async function POST(request: Request) {
     try {
         const { messages } = await request.json();
 
+        // Convert UIMessages to CoreMessages format
+        const coreMessages = convertToCoreMessages(messages);
+
         const result = streamText({
             model: openai('gpt-4o-mini'),
-            messages,
+            messages: coreMessages,
         });
 
         return result.toTextStreamResponse();
