@@ -1,0 +1,102 @@
+'use client';
+
+import React, { useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import Header from '../components/Header';
+import { ThemeProvider } from '../contexts/CartContext';
+
+export default function ChatPage() {
+    const [input, setInput] = useState('');
+    const { messages, sendMessage, status, error } = useChat();
+
+    const isLoading = status === 'streaming' || status === 'submitted';
+
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (input.trim()) {
+            sendMessage({
+                role: 'user',
+                parts: [{ type: 'text', text: input }]
+            });
+            setInput('');
+        }
+    };
+
+    return (
+        <ThemeProvider>
+            <Header />
+            <div className="min-h-screen bg-teal-50 flex flex-col items-center">
+                {/* Error Display (top) */}
+                {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-lg p-4 m-4 w-full max-w-2xl">
+                        <p className="text-red-600 text-center">Error: {error.message}</p>
+                    </div>
+                )}
+
+                {/* Centered chat card */}
+                <div className="flex-1 w-full flex items-center justify-center py-8 px-4">
+                    <div className="w-full max-w-2xl bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-[70vh] md:h-[72vh] lg:h-[75vh]">
+                        {/* Messages (scrollable) */}
+                        <div className="flex-1 overflow-y-auto p-6 bg-teal-50">
+                            <div className="space-y-4">
+                                {(!messages || messages.length === 0) && !isLoading && (
+                                    <div className="text-center text-teal-600 py-8">
+                                        <p>Start a conversation by typing a message below.</p>
+                                    </div>
+                                )}
+
+                                {messages && messages.map((message) => (
+                                    <div
+                                        key={message.id}
+                                        className={"flex " + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
+                                        <div className={"max-w-xs md:max-w-md px-4 py-2 rounded-lg " + (message.role === 'user'
+                                            ? 'bg-teal-600 text-white'
+                                            : 'bg-white text-teal-900 border border-teal-200')}>
+                                            <p className="text-sm whitespace-pre-wrap">
+                                                {message.parts.map((part) =>
+                                                    part.type === 'text' ? part.text : ''
+                                                ).join('')}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
+
+                                {isLoading && (
+                                    <div className="flex justify-start">
+                                        <div className="bg-white text-teal-900 border border-teal-200 max-w-xs md:max-w-md px-4 py-2 rounded-lg">
+                                            <div className="flex items-center space-x-2">
+                                                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-teal-500"></div>
+                                                <span className="text-sm">Thinking...</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Input area (sticky bottom) */}
+                        <div className="bg-white border-t border-teal-100 p-4">
+                            <form onSubmit={handleSubmit} className="flex gap-3">
+                                <input
+                                    type="text"
+                                    value={input}
+                                    onChange={(e) => setInput(e.target.value)}
+                                    placeholder="Type your message here..."
+                                    disabled={isLoading}
+                                    className="flex-1 px-4 py-3 border border-teal-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent bg-white text-teal-900 placeholder-teal-400 disabled:opacity-50"
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={isLoading || !(input && input.length > 0)}
+                                    className="px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-semibold shadow-md"
+                                >
+                                    Send
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ThemeProvider>
+    );
+}

@@ -6,13 +6,18 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "start:3001": "next start -p 3001",
+    "start:3000": "next start -p 3000",
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^2.0.27",
+    "@ai-sdk/react": "^2.0.39",
+    "@nanostores/react": "github:ai/react",
+    "ai": "^5.0.39",
     "next": "15.5.7",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "zod": "^4.1.5"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

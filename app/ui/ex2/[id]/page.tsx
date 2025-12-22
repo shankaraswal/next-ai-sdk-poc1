@@ -1,9 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { useParams } from 'next/navigation'
 import Header from '../../../components/Header'
+import { CartContext } from '@/app/contexts/CartContext';
+
+// Force dynamic rendering to prevent build-time API calls
+export const dynamic = 'force-dynamic';
 
 // Type definitions
 interface Review {
@@ -52,12 +56,15 @@ interface Product {
     thumbnail: string
 }
 
-function Page() {
+function ProductDetail() {
     const params = useParams()
     const [data, setData] = useState<Product | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [selectedImage, setSelectedImage] = useState<string>('')
+    const { item, setItem } = useContext(CartContext)
+
+    console.log(item)
 
     useEffect(() => {
         const getData = async () => {
@@ -121,6 +128,10 @@ function Page() {
         )
     }
 
+
+    const handleItem = () => {
+        setItem(item + 1)
+    }
     return (
         <>
             <Header />
@@ -271,7 +282,9 @@ function Page() {
 
                                         {/* Action Buttons */}
                                         <div className="flex space-x-4 mb-6">
-                                            <button className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200">
+                                            <button
+                                                onClick={handleItem}
+                                                className="cursor-pointer flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200">
                                                 Add to Cart
                                             </button>
                                             <button className="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
@@ -462,4 +475,4 @@ function Page() {
     )
 }
 
-export default Page
+export default ProductDetail

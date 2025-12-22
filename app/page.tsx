@@ -5,6 +5,13 @@ export default function Home() {
   return (
     <>
       <Header />
+      <div className="fixed right-6 top-1/2 z-50 transform -translate-y-1/2">
+        <a href="/ai">
+          <button className="bg-teal-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-teal-700 transition-colors font-semibold text-base">
+            💬 Chatbot
+          </button>
+        </a>
+      </div>
       <div className="min-h-screen bg-gray-50 py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -247,6 +254,16 @@ export default function Home() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          {/* Development Status Link */}
+          <div className="mt-8 text-center">
+            <Link href="/dev-status" className="inline-flex items-center px-6 py-3 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors font-medium">
+              <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              View Development Status
+            </Link>
           </div>
         </div>
       </div>

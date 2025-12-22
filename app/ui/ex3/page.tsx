@@ -1,4 +1,6 @@
-import React from 'react'
+'use client';
+
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Header from '../../components/Header'
 import Image from 'next/image'
@@ -10,35 +12,83 @@ interface Category {
     url: string
 }
 
-// Server component - fetches data from our API route
-async function fetchCategories(): Promise<Category[]> {
-    try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ex3`, {
-            // Enable ISR - static generation with revalidation
-            next: { revalidate: 2592000 } // Revalidate every 30 days (30 * 24 * 60 * 60)
-        })
+export default function Page() {
+    const [categories, setCategories] = useState<Category[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`)
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || window.location.origin;
+                const response = await fetch(`${baseUrl}/api/ex3`)
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`)
+                }
+                const data = await response.json()
+                setCategories(data)
+            } catch (error) {
+                console.error('Failed to fetch categories:', error)
+                setError('Failed to load categories')
+            } finally {
+                setLoading(false)
+            }
         }
-        const data = await response.json()
-        return data
-    } catch (error) {
-        console.error('Failed to fetch categories:', error)
-        return []
-    }
-}
 
-export default async function Page() {
-    // Fetch categories data on the server
-    const categories = await fetchCategories()
+        fetchCategories()
+    }, [])
+
+    if (loading) {
+        return (
+            <>
+                <Header />
+                <div className="min-h-screen bg-amber-50 flex items-center justify-center">
+                    <div className="text-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-600 mx-auto"></div>
+                        <p className="mt-4 text-gray-600">Loading categories...</p>
+                    </div>
+                </div>
+            </>
+        )
+    }
+
+    if (error) {
+        return (
+            <>
+                <Header />
+                <div className="min-h-screen bg-amber-50 flex items-center justify-center">
+                    <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md">
+                        <div className="flex items-center">
+                            <div className="flex-shrink-0">
+                                <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                                </svg>
+                            </div>
+                            <div className="ml-3">
+                                <h3 className="text-sm font-medium text-red-800">Error loading categories</h3>
+                                <p className="mt-1 text-sm text-red-700">{error}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </>
+        )
+    }
 
     return (
         <>
             <Header />
+            <div className="fixed right-6 top-1/2 z-50 transform -translate-y-1/2">
+                <a href="/ai">
+                    <button className="bg-teal-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-teal-700 transition-colors font-semibold text-base">
+                        💬 Chatbot
+                    </button>
+                </a>
+            </div>
             <div className="min-h-screen bg-amber-50 py-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    {/* Server Component Indicator */}
+                    {/* Client Component Indicator */}
                     <div className="mb-6 bg-amber-300 rounded-lg p-6 shadow-lg">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
@@ -47,8 +97,8 @@ export default async function Page() {
                                 </svg>
                             </div>
                             <div className="ml-4">
-                                <h3 className="text-lg font-semibold text-amber-800">Next.js Server Component with ISR</h3>
-                                <p className="text-amber-700 mt-1">This component fetches data from /api/ex3 route handler with Incremental Static Regeneration</p>
+                                <h3 className="text-lg font-semibold text-amber-800">Next.js Client Component</h3>
+                                <p className="text-amber-700 mt-1">This component fetches data from /api/ex3 route handler on the client side</p>
                             </div>
                         </div>
                     </div>
@@ -94,7 +144,7 @@ export default async function Page() {
                                                         <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                                             <path fillRule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clipRule="evenodd" />
                                                         </svg>
-                                                        ISR Cached
+                                                        Client Side
                                                     </div>
                                                 </div>
                                             </div>
